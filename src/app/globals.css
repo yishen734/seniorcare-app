@@ -1,0 +1,114 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* 把下面定义的颜色交给 Tailwind，之后就能写 bg-primary、text-muted-foreground 这样的类名。 */
+@theme inline {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans',
+    'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --animate-ring: ring 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  --animate-rise: rise 0.35s ease-out both;
+
+  @keyframes ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    80%,
+    100% {
+      transform: scale(1.45);
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(8px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+/* 整个应用的配色：想换主题色，只改这里。 */
+:root {
+  --background: #f2f6f4;
+  --foreground: oklch(0.22 0.02 200);
+  --card: #ffffff;
+  --card-foreground: oklch(0.22 0.02 200);
+  --popover: #ffffff;
+  --popover-foreground: oklch(0.22 0.02 200);
+  --primary: oklch(0.5 0.115 165);
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.95 0.025 165);
+  --secondary-foreground: oklch(0.38 0.085 168);
+  --muted: oklch(0.955 0.006 170);
+  --muted-foreground: oklch(0.48 0.02 200);
+  --accent: oklch(0.95 0.025 165);
+  --accent-foreground: oklch(0.38 0.085 168);
+  --destructive: oklch(0.55 0.22 25);
+  --border: oklch(0.915 0.008 170);
+  --input: oklch(0.88 0.01 170);
+  --ring: oklch(0.6 0.13 163);
+  --radius: 0.875rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    /* 所有文字比普通网页大一号，方便长辈看。 */
+    font-size: 106.25%;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
